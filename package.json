@@ -1,15 +1,27 @@
 {
-  "name": "vite_react_shadcn_ts",
+  "name": "edu-frontend",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
+  "description": "Frontend of the CodeNeuron Edu Platform - built with React, TypeScript, Tailwind CSS, and Vite.",
+  "author": "Sunil Surya",
+  "license": "MIT",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "tsc && vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview"
   },
+    "repository": {
+    "type": "git",
+    "url": "https://github.com/sunilsurya11261/EduFrontend.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sunilsurya11261/EduFrontend/issues"
+  },
+  "homepage": "https://sunilsurya11261.github.io/EduFrontend/",
+
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
     "@radix-ui/react-accordion": "^1.2.11",
@@ -77,7 +89,6 @@
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^15.15.0",
-    "lovable-tagger": "^1.1.10",
     "postcss": "^8.5.6",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.8.3",

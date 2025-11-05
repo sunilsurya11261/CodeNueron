@@ -6,7 +6,7 @@ import LatestArticles from "@/components/LatestArticles";
 import Footer from "@/components/Footer";
 import AIChatbot from "@/components/AIChatbot";
 import OurServices from "@/components/OurServices"; // ✅ single import now
-
+import ExploreEcosystem from "@/components/ExploreEcosystem";
 const Index = () => {
   return (
     <div className="min-h-screen">
@@ -16,7 +16,8 @@ const Index = () => {
         <PopularCourses />
         <OurServices /> {/* ✅ one clean usage */}
         <ExamCategories />
-        <LatestArticles />
+        {/* <LatestArticles /> */}
+         <ExploreEcosystem />
       </main>
       <Footer />
       <AIChatbot />

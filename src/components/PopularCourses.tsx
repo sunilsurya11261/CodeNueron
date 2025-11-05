@@ -1,87 +1,104 @@
-import { BookOpen, CodeXml ,Bot , Code, Database, Infinity } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { BookOpen, CodeXml, Bot, Code, Database, Infinity } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const courses = [
   {
     icon: Code,
     title: "Web Development",
-    description: "Mern Stack, Angular, JavaScript, HTML CSS ...",
+    description: "MERN Stack, Angular, JavaScript, HTML, CSS & more.",
     colleges: "8+ Courses on Web Development",
-    color: "text-blue-600"
+    gradient: "from-sky-400 via-blue-400 to-indigo-400",
   },
   {
     icon: Database,
     title: "Data Analytics",
-    description: "Advance Excel, Power BI ....",
+    description: "Master Excel, Power BI, SQL, and advanced analytics tools.",
     colleges: "Data Analytics BootCamp",
-    color: "text-purple-600"
+    gradient: "from-indigo-400 via-blue-400 to-cyan-400",
   },
   {
     icon: CodeXml,
     title: "Programming",
-    description: "C, C++, Java BootCamp, JavaScript Fundamentals...",
+    description: "C, C++, Java BootCamp, JavaScript Fundamentals & more.",
     colleges: "5+ Courses on Programming",
-    color: "text-red-600"
+    gradient: "from-cyan-400 via-sky-400 to-blue-400",
   },
   {
     icon: BookOpen,
     title: "Live Courses",
-    description: "Full Stack Java Developer, MERN Stack Developer, AI Development...",
+    description: "Full Stack Java, MERN Stack, AI Developer Live Classes.",
     colleges: "3+ Live Class Courses",
-    color: "text-orange-600"
-    
+    gradient: "from-blue-400 via-indigo-400 to-purple-400",
   },
   {
     icon: Bot,
-    title: "Artificial Integellence",
-    description: "AIOPS, ParlAI Chatbot, Mastering AI Project Development...",
-    colleges: "5+ Courses on Artificial Intellegence",
-    color: "text-green-600"
+    title: "Artificial Intelligence",
+    description: "AIOps, ParlAI Chatbot, and Mastering AI Projects.",
+    colleges: "5+ Courses on Artificial Intelligence",
+    gradient: "from-indigo-400 via-violet-400 to-purple-400",
   },
   {
-    icon: Infinity ,
+    icon: Infinity,
     title: "DevOps",
-    description: "Linux, Docker, Kubernetes, Jenkins, Git & GitHub, Terraform...",
+    description: "Linux, Docker, Kubernetes, Jenkins, Git, Terraform & more.",
     colleges: "7+ Courses on DevOps",
-    color: "text-pink-600"
-  }
+    gradient: "from-sky-400 via-blue-400 to-indigo-400",
+  },
 ];
 
 const PopularCourses = () => {
   return (
-    <section id="courses" className="py-20 bg-gradient-hero">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-12 animate-fade-in">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Popular Courses</h2>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Explore a wide range of courses across various disciplines
+    <section className="relative py-24 bg-gradient-to-b from-blue-50 via-sky-100 to-blue-50 text-gray-800 overflow-hidden">
+      <div className="container mx-auto px-6">
+        {/* ----- Section Header ----- */}
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-gray-800">
+            Explore Our <span className="text-blue-500">Popular Courses</span>
+          </h2>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            Learn industry-demand skills with interactive, real-world projects and mentorship.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-slide-up">
+        {/* ----- Courses Grid ----- */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
           {courses.map((course, index) => {
             const Icon = course.icon;
             return (
-              <Card 
-                key={index} 
-                className="shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1 cursor-pointer border-border/50"
+              <Card
+                key={index}
+                className="relative overflow-hidden bg-white/70 backdrop-blur-lg border border-blue-100 rounded-2xl shadow-md hover:shadow-xl transition-all duration-500 hover:-translate-y-2"
               >
-                <CardHeader>
-                  <div className={`${course.color} mb-3`}>
-                    <Icon className="h-10 w-10" />
+                {/* Gradient Overlay */}
+                <div
+                  className={`absolute inset-0 opacity-20 bg-gradient-to-r ${course.gradient}`}
+                ></div>
+
+                <CardHeader className="relative z-10 flex flex-col items-center text-center space-y-4 pt-8">
+                  <div
+                    className={`p-4 rounded-full bg-gradient-to-r ${course.gradient} shadow-md`}
+                  >
+                    <Icon className="h-10 w-10 text-white" />
                   </div>
-                  <CardTitle className="text-xl">{course.title}</CardTitle>
-                  <CardDescription className="text-base">
-                    {course.description}
-                  </CardDescription>
+                  <CardTitle className="text-2xl font-semibold text-gray-800">
+                    {course.title}
+                  </CardTitle>
                 </CardHeader>
-                <CardContent>
-                  <p className="text-sm font-medium text-primary">{course.colleges}</p>
+
+                <CardContent className="relative z-10 text-center space-y-3 pb-8 px-4">
+                  <p className="text-gray-600 text-sm">{course.description}</p>
+                  <p className="text-blue-500 font-medium text-sm">
+                    {course.colleges}
+                  </p>
                 </CardContent>
               </Card>
             );
           })}
         </div>
+
+        {/* Decorative glow effect */}
+        <div className="absolute -top-20 left-1/2 w-96 h-96 bg-blue-200/40 blur-3xl rounded-full -translate-x-1/2"></div>
+        <div className="absolute bottom-0 right-1/3 w-96 h-96 bg-sky-200/40 blur-3xl rounded-full"></div>
       </div>
     </section>
   );
